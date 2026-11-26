@@ -1,3 +1,9 @@
+
+# 1) .gitignore is a file used by Git to tell Git which files or folders it should ignore when tracking changes.
+# 2) .dockerignore is a file used by Docker to exclude files and folders from the Docker build context.
+#        Remember this command from your Docker build: -> docker build -t myapp .
+#         Here, . means the current directory is sent as the build context to Docker. , Docker uses .dockerignore to decide which files should be excluded from that context.
+
 name: CI/CD Pipeline
 
 on:
@@ -99,7 +105,7 @@ jobs:
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
+          username: ${{ github.actor }} # github.actor is a context variable available inside GitHub Actions workflows. here it is the username of the person or identity that triggered the workflow run
           password: ${{ secrets.TOKEN }}
       
       - name: Extract metadata for Docker
