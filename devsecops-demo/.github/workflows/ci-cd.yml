@@ -209,3 +209,10 @@ jobs:
 # In Kubernetes, imagePullSecrets (mentioned in deployment.yaml) is used to provide authentication credentials to Kubernetes so that it can pull a Docker image from a private container registry, such as GitHub Container Registry (GHCR).
 # imagePullSecrets:
 #   - name: github-container-registry
+# here, github-container-registry is the name of a Kubernetes secret (docker secret )
+                                         
+                                     # kubectl create secret docker-registry github-container-registry \
+                                       # --docker-server=ghcr.io \
+                                       # --docker-username=YOUR_GITHUB_USERNAME \
+                                       # --docker-password=YOUR_GITHUB_TOKEN \
+                                       # --docker-email=YOUR_EMAIL
