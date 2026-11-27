@@ -1,8 +1,4 @@
 
-# 1) .gitignore is a file used by Git to tell Git which files or folders it should ignore when tracking changes.
-# 2) .dockerignore is a file used by Docker to exclude files and folders from the Docker build context.
-#        Remember this command from your Docker build: -> docker build -t myapp .
-#         Here, . means the current directory is sent as the build context to Docker. , Docker uses .dockerignore to decide which files should be excluded from that context.
 
 name: CI/CD Pipeline
 
@@ -201,3 +197,15 @@ jobs:
           git add kubernetes/deployment.yaml
           git commit -m "Update Kubernetes deployment with new image tag: ${{ needs.docker.outputs.image_tag }} [skip ci]" || echo "No changes to commit"
           git push
+
+
+# 1) .gitignore is a file used by Git to tell Git which files or folders it should ignore when tracking changes.
+# 2) .dockerignore is a file used by Docker to exclude files and folders from the Docker build context.
+#      Remember this command from your Docker build: -> docker build -t myapp .
+#      Here, . means the current directory is sent as the build context to Docker. , Docker uses .dockerignore to decide which files should be excluded from that context.
+
+
+
+# In Kubernetes, imagePullSecrets (mentioned in deployment.yaml) is used to provide authentication credentials to Kubernetes so that it can pull a Docker image from a private container registry, such as GitHub Container Registry (GHCR).
+# imagePullSecrets:
+#   - name: github-container-registry
