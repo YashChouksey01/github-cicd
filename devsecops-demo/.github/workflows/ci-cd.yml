@@ -102,7 +102,7 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }} # github.actor is a context variable available inside GitHub Actions workflows. here it is the username of the person or identity that triggered the workflow run
-          password: ${{ secrets.TOKEN }}
+          password: ${{ secrets.TOKEN }} # token is generated in GitHub and stored as a secret
       
       - name: Extract metadata for Docker
         id: meta
